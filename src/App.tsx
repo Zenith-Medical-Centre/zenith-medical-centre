@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import "./App.css";
+import OnlineConsultation from "./OnlineConsultation";
 
 const services = [
   {
@@ -46,6 +47,8 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const [consultationOpen, setConsultationOpen] = useState(false);
+
   return (
     <>
       <div className="topbar">
@@ -57,7 +60,14 @@ function App() {
 
       <header className="header">
         <div className="container nav-container">
-          <a href="#home" className="brand" onClick={closeMenu}>
+          <a
+            href="#home"
+            className="brand"
+            onClick={() => {
+              closeMenu();
+              setConsultationOpen(false);
+            }}
+          >
            <img src={logo} alt="Zenith Medical Centre Logo" className="brand-logo" />
             <div>
               <strong>ZENITH</strong>
@@ -73,20 +83,48 @@ function App() {
             {menuOpen ? <X /> : <Menu />}
           </button>
 
-          <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-            {["Home", "About", "Services", "Contact"].map((item) => (
-              <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>
-                {item}
-              </a>
-            ))}
-            <a href="https://wa.me/2348102494040" className="nav-button" target="_blank" rel="noreferrer">
-              Contact Us <ArrowRight size={16} />
-            </a>
-          </nav>
+          
+<nav className={menuOpen ? "nav-links open" : "nav-links"}>
+  {["Home", "About", "Services", "Contact"].map((item) => (
+    <a
+      key={item}
+      href={`#${item.toLowerCase()}`}
+      onClick={() => {
+        closeMenu();
+        setConsultationOpen(false);
+      }}
+    >
+      {item}
+    </a>
+  ))}
+
+  <a
+    href="#online-consultation"
+    onClick={(event) => {
+      event.preventDefault();
+      closeMenu();
+      setConsultationOpen(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }}
+  >
+    Online Consultation
+  </a>
+
+  <a href="https://wa.me/2348102494040" className="nav-button" target="_blank" rel="noreferrer">
+    Contact Us <ArrowRight size={16} />
+  </a>
+</nav>
+
         </div>
       </header>
 
       <main>
+        {consultationOpen ? (
+          <OnlineConsultation
+            onBack={() => setConsultationOpen(false)}
+         />
+        ) : (
+        <>
         <section className="hero" id="home">
           <div className="hero-overlay"></div>
           <div className="container hero-content">
@@ -226,6 +264,8 @@ function App() {
             </div>
           </div>
         </section>
+          </>
+        )}
       </main>
 
       <footer className="footer">
@@ -237,7 +277,36 @@ function App() {
             </a>
             <p>GOD HEALS, WE CARE!<br />Committed to your health and wellbeing.</p>
           </div>
-          <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#contact">Contact</a></div>
+          <div>
+            <h4>Quick Links</h4>
+
+            <a href="#home" onClick={() => setConsultationOpen(false)}>
+              Home
+            </a>
+
+            <a href="#about" onClick={() => setConsultationOpen(false)}>
+               About Us
+            </a>
+
+            <a href="#services" onClick={() => setConsultationOpen(false)}>
+              Our Services
+            </a>
+
+            <a href="#contact" onClick={() => setConsultationOpen(false)}>
+              Contact
+            </a>
+
+            <a
+              href="#online-consultation"
+              onClick={(event) => {
+                event.preventDefault();
+                setConsultationOpen(true);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            >
+              Online Consultation
+            </a>
+          </div>
           <div><h4>Contact Details</h4><span>5 Odo-Odo Street, Ado-Ekiti</span><a href="tel:+2348102494040">+234 810 249 4040</a></div>
         </div>
         <div className="container footer-bottom">
