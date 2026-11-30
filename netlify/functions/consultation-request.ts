@@ -303,7 +303,17 @@ export const handler: Handler = async (event) => {
       createdAt: new Date().toISOString(),
     };
 
-    const store = getStore("zmc-consultation-requests");
+    const siteID = process.env.NETLIFY_SITE_ID;
+    const token = process.env.NETLIFY_AUTH_TOKEN;
+
+    if (!siteID || !token) {
+      throw new Error("Netlify Blobs credentials are missing.");
+    }
+
+    const store = getStore("zmc-consultation-requests", {
+      siteID,
+      token,
+    });
 
     await store.setJSON(`request-${requestId}`, requestRecord);
 
